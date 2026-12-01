@@ -1,14 +1,86 @@
-﻿<Page x:Class="WpfApp1.Pages.BasketPage"
+<Page x:Class="WpfApp1.Pages.BasketPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-      xmlns:local="clr-namespace:WpfApp1.Pages"
-      mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="BasketPage">
+      Title="Корзина">
+    <Grid Background="{StaticResource PageBrush}" Margin="20,16,20,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
-    <Grid>
-        
+        <TextBlock Grid.Row="0" Text="Корзина" Style="{StaticResource PageTitle}" Margin="0,0,0,14"/>
+
+        <!-- Корзина с товарами -->
+        <Grid Grid.Row="1" x:Name="ContentGrid">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="320"/>
+            </Grid.ColumnDefinitions>
+
+            <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
+                <ItemsControl x:Name="ItemsList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource Card}" Margin="0,0,12,10" Padding="12">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="84"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="120"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border Grid.Column="0" Background="#F7F0E4" CornerRadius="4" Width="72" Height="72"
+                                            Cursor="Hand" MouseLeftButtonUp="Item_Click">
+                                        <Image Source="{Binding ImageSource}" Stretch="Uniform" Margin="4"/>
+                                    </Border>
+
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="4,0,12,0">
+                                        <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                        <TextBlock Text="{Binding PriceText}" Style="{StaticResource Muted}" Margin="0,2,0,0"/>
+                                        <TextBlock Text="{Binding Warning}" Style="{StaticResource ErrorText}"
+                                                   Visibility="{Binding WarningVisibility}" Margin="0,2,0,0"/>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Button Content="−" Style="{StaticResource QtyButton}" Click="Minus_Click"/>
+                                        <TextBlock Text="{Binding Quantity}" Width="40" TextAlignment="Center"
+                                                   VerticalAlignment="Center" FontSize="16" FontWeight="SemiBold"/>
+                                        <Button Content="+" Style="{StaticResource QtyButton}" Click="Plus_Click"/>
+                                    </StackPanel>
+
+                                    <TextBlock Grid.Column="3" Text="{Binding SumText}" FontSize="17" FontWeight="Bold"
+                                               TextAlignment="Right" VerticalAlignment="Center"/>
+
+                                    <Button Grid.Column="4" Content="Удалить" ToolTip="Удалить из корзины" Style="{StaticResource SmallButton}"
+                                            Margin="12,0,0,0" VerticalAlignment="Center" Click="Remove_Click"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <!-- Итог -->
+            <Border Grid.Column="1" Style="{StaticResource Card}" VerticalAlignment="Top" Padding="20">
+                <StackPanel>
+                    <TextBlock Text="Ваш заказ" Style="{StaticResource SectionTitle}"/>
+                    <TextBlock x:Name="CountText" Style="{StaticResource Muted}" Margin="0,8,0,0"/>
+                    <TextBlock Text="Итого" Style="{StaticResource Muted}" Margin="0,16,0,0"/>
+                    <TextBlock x:Name="TotalText" FontSize="28" FontWeight="Bold"/>
+                    <Button x:Name="CheckoutBtn" Content="Оформить заказ" Style="{StaticResource PrimaryButton}"
+                            Padding="16,12" Margin="0,18,0,0" Click="Checkout_Click"/>
+                    <Button Content="Очистить корзину" Style="{StaticResource SecondaryButton}" Margin="0,8,0,0" Click="Clear_Click"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Пустая корзина -->
+        <StackPanel Grid.Row="1" x:Name="EmptyPanel" Visibility="Collapsed" HorizontalAlignment="Center" Margin="0,80,0,0">
+            <TextBlock Text="В корзине пока пусто" Style="{StaticResource SectionTitle}" HorizontalAlignment="Center" Margin="0,8,0,4"/>
+            <TextBlock Text="Добавьте товары из каталога" Style="{StaticResource Muted}" HorizontalAlignment="Center"/>
+            <Button Content="Перейти в каталог" Style="{StaticResource PrimaryButton}" Margin="0,16,0,0" Click="ToCatalog_Click"/>
+        </StackPanel>
     </Grid>
 </Page>

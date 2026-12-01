@@ -1,0 +1,51 @@
+<UserControl x:Class="WpfApp1.Pages.AdminOrdersView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="0,12,0,0">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="380"/>
+        </Grid.ColumnDefinitions>
+
+        <DataGrid x:Name="OrdersGrid" Grid.Column="0" SelectionChanged="Orders_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="№" Binding="{Binding Id}" Width="60"/>
+                <DataGridTextColumn Header="Дата" Binding="{Binding DateText}" Width="140"/>
+                <DataGridTextColumn Header="Пользователь" Binding="{Binding UserName}" Width="*"/>
+                <DataGridTextColumn Header="Сумма" Binding="{Binding TotalText}" Width="100"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="140"/>
+                <DataGridTextColumn Header="Получение" Binding="{Binding DeliveryText}" Width="140"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Border Grid.Column="1" Style="{StaticResource Card}" Margin="12,0,0,0" VerticalAlignment="Top">
+            <Grid>
+                <TextBlock x:Name="HintText" Text="Выберите заказ в списке слева" Style="{StaticResource Muted}"/>
+
+                <ScrollViewer x:Name="DetailPanel" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" MaxHeight="560">
+                    <StackPanel>
+                        <TextBlock x:Name="TitleText" Style="{StaticResource SectionTitle}"/>
+                        <TextBlock x:Name="UserText" Style="{StaticResource Muted}" Margin="0,4,0,0"/>
+                        <TextBlock x:Name="DateText" Style="{StaticResource Muted}"/>
+                        <TextBlock x:Name="DeliveryText" TextWrapping="Wrap" Margin="0,10,0,0"/>
+
+                        <TextBlock Text="Товары" Style="{StaticResource Label}" Margin="0,14,0,4"/>
+                        <ItemsControl x:Name="ProductsList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding LineText}" TextWrapping="Wrap" Margin="0,2"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <TextBlock x:Name="TotalText" FontSize="20" FontWeight="Bold" Margin="0,12,0,0"/>
+
+                        <TextBlock Text="Статус заказа" Style="{StaticResource Label}" Margin="0,16,0,4"/>
+                        <ComboBox x:Name="StatusBox" DisplayMemberPath="Name" SelectedValuePath="Id"/>
+                        <Button Content="Сохранить статус" Style="{StaticResource PrimaryButton}" Margin="0,10,0,0" Click="SaveStatus_Click"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
