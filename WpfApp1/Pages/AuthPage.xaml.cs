@@ -1,7 +1,6 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using System.Windows.Xps;
 using WpfApp1.Helpers;
 using WpfApp1.Services;
 
@@ -38,7 +37,7 @@ namespace WpfApp1.Pages
             {
                 await ApiClient.LoginAsync(LoginInput.Text, PasswordInput.Password);
                 Ui.Toast($"Добро пожаловать, {ApiClient.CurrentUser!.Name}!");
-                //Nav.Reset(new CatalogPage());
+                Nav.Reset(new CatalogPage());
             }
             catch (ApiException ex)
             {

@@ -1,5 +1,3 @@
-﻿using System;
-using System.DirectoryServices.ActiveDirectory;
 using System.Windows;
 using System.Windows.Media;
 using WpfApp1.Helpers;
@@ -46,7 +44,7 @@ namespace WpfApp1.Dto
         public int CategoryId { get; set; }
         public bool Available { get; set; }
 
-        /// <summary>В JSON товара названия категории нет - подставляется на клиенте по CategoryId.</summary>
+        /// <summary>В JSON товара названия категории нет — подставляется на клиенте по CategoryId.</summary>
         public string CategoryName { get; set; } = "";
 
         private bool _isFavorite;
@@ -67,11 +65,11 @@ namespace WpfApp1.Dto
         public string PriceText => Format.Money(Price);
         public ImageSource? ImageSource => ImageLoader.Load(Image);
         public string StockText => !Available ? "Недоступен для покупки" : Count <= 0 ? "Нет в наличии" : $"В наличии: {Count} шт.";
-        public string RatingText => Rating > 0 ? $"{Format.Stars(Rating)}  {Rating:0.0}" : "Пока нет оценок";
+        public string RatingText => Rating > 0 ? $"Оценка: {Rating:0.0} из 5" : "Пока нет оценок";
         public string PackText => $"В упаковке: {CountInProduct} шт.";
         public Visibility PackVisibility => CountInProduct > 1 ? Visibility.Visible : Visibility.Collapsed;
         public string AvailableText => Available ? "Да" : "Нет";
-        public string FavoriteGlyph => IsFavorite ? "♥" : "♡";
+        public string FavoriteGlyph => IsFavorite ? "В избранном" : "В избранное";
         public string FavoriteTip => IsFavorite ? "Убрать из избранного" : "Добавить в избранное";
     }
 
@@ -109,7 +107,7 @@ namespace WpfApp1.Dto
         public string Stars { get; set; } = "";
         public string Response { get; set; } = "";
 
-        public string StarsText => Format.Stars(int.TryParse(Stars, out var n) ? n : 0);
+        public string StarsText => $"Оценка: {(int.TryParse(Stars, out var n) ? n : 0)} из 5";
         public Visibility DeleteVisibility => Services.ApiClient.IsAdmin ? Visibility.Visible : Visibility.Collapsed;
     }
 

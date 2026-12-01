@@ -1,0 +1,92 @@
+<Page x:Class="WpfApp1.Pages.CheckoutPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Оформление заказа">
+    <Grid Background="{StaticResource PageBrush}">
+
+        <!-- Форма оформления -->
+        <ScrollViewer x:Name="FormView" VerticalScrollBarVisibility="Auto">
+            <StackPanel MaxWidth="1000" Margin="20,16,20,32">
+                <Button Content="Назад" Style="{StaticResource BackButton}" Click="Back_Click"/>
+                <TextBlock Text="Оформление заказа" Style="{StaticResource PageTitle}" Margin="0,4,0,14"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="300"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                        <!-- Состав заказа -->
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="Состав заказа" Style="{StaticResource SectionTitle}" Margin="0,0,0,8"/>
+                                <ItemsControl x:Name="ItemsList">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Margin="0,4">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Text="{Binding Name}" TextWrapping="Wrap"/>
+                                                <TextBlock Grid.Column="1" Text="{Binding LineText}" Margin="16,0,0,0"
+                                                           Foreground="{StaticResource MutedBrush}"/>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Способ получения -->
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="Способ получения" Style="{StaticResource SectionTitle}" Margin="0,0,0,10"/>
+
+                                <RadioButton x:Name="PvzRadio" GroupName="Method" Content="Самовывоз из пункта выдачи (ПВЗ)"
+                                             IsChecked="True" Checked="Method_Changed"/>
+                                <StackPanel x:Name="PvzPanel" Margin="24,8,0,12">
+                                    <ComboBox x:Name="PvzBox" DisplayMemberPath="Name"/>
+                                    <TextBlock x:Name="NoPvzText" Style="{StaticResource ErrorText}" Margin="0,6,0,0"
+                                               Text="Список ПВЗ пока пуст. Обратитесь к администратору." Visibility="Collapsed"/>
+                                </StackPanel>
+
+                                <RadioButton x:Name="AddressRadio" GroupName="Method" Content="Доставка по адресу"
+                                             Checked="Method_Changed"/>
+                                <StackPanel x:Name="AddressPanel" Margin="24,8,0,0" Visibility="Collapsed">
+                                    <TextBlock Text="Адрес доставки (город, улица, дом, квартира)" Style="{StaticResource Label}"/>
+                                    <TextBox x:Name="AddressBox" MaxLength="250"/>
+                                </StackPanel>
+
+                                <TextBlock x:Name="DeliveryHint" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,12,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Итог -->
+                    <Border Grid.Column="1" Style="{StaticResource Card}" VerticalAlignment="Top" Padding="20">
+                        <StackPanel>
+                            <TextBlock Text="К оплате" Style="{StaticResource Muted}"/>
+                            <TextBlock x:Name="TotalText" FontSize="28" FontWeight="Bold"/>
+                            <Button x:Name="ConfirmBtn" Content="Подтвердить заказ" Style="{StaticResource PrimaryButton}"
+                                    Padding="16,12" Margin="0,18,0,0" Click="Confirm_Click"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Заказ оформлен -->
+        <Border x:Name="SuccessView" Style="{StaticResource Card}" Width="440" Padding="32"
+                HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed">
+            <StackPanel>
+                <TextBlock x:Name="SuccessTitle" Style="{StaticResource PageTitle}" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                <TextBlock x:Name="SuccessInfo" Style="{StaticResource Muted}" FontSize="15" TextAlignment="Center"
+                           HorizontalAlignment="Center" Margin="0,8,0,20"/>
+                <Button Content="Мои заказы" Style="{StaticResource PrimaryButton}" Click="ToOrders_Click"/>
+                <Button Content="Продолжить покупки" Style="{StaticResource SecondaryButton}" Margin="0,8,0,0" Click="ToCatalog_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

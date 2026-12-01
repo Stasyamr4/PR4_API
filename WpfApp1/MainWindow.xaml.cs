@@ -1,9 +1,8 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Threading;
 using WpfApp1.Helpers;
 using WpfApp1.Pages;
 using WpfApp1.Services;
-using WpfApp1.Pages.Admin;
 
 namespace WpfApp1
 {
@@ -28,7 +27,7 @@ namespace WpfApp1
             RefreshHeader();
 
             // Каталог открыт для всех, в том числе для гостей
-            //Nav.Reset(new CatalogPage());
+            Nav.Reset(new CatalogPage());
         }
 
         public void ShowToast(string message)
