@@ -76,7 +76,7 @@ namespace WpfApp1.Pages
             AddressRadio.IsEnabled = deliveryAllowed;
             DeliveryHint.Text = deliveryAllowed
                 ? "Сумма заказа от 600 ₽: можно выбрать доставку по адресу или самовывоз."
-                : $"Сумма заказа меньше {Format.Money(DeliveryMinTotal)} — доступен только самовывоз из ПВЗ.";
+                : $"Сумма заказа меньше {Format.Money(DeliveryMinTotal)} - доступен только самовывоз из ПВЗ.";
             if (!deliveryAllowed) PvzRadio.IsChecked = true;
             UpdatePanels();
         }

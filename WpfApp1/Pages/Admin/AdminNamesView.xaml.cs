@@ -3,7 +3,7 @@ using System.Windows.Controls;
 using WpfApp1.Dto;
 using WpfApp1.Helpers;
 
-namespace WpfApp1.Pages
+namespace WpfApp1.Pages.Admin
 {
     /// <summary>
     /// Универсальный редактор списка «ID — название». Используется и для категорий, и для ПВЗ:

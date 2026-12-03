@@ -1,5 +1,6 @@
 using System.Windows.Controls;
 using WpfApp1.Helpers;
+using WpfApp1.Pages.Admin;
 using WpfApp1.Services;
 
 namespace WpfApp1.Pages

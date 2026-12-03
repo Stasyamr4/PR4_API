@@ -60,7 +60,7 @@
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
                     <Border Background="White" BorderBrush="{StaticResource BorderBrushLight}" BorderThickness="1"
-                            CornerRadius="8" Width="100" Height="100">
+                            CornerRadius="4" Width="100" Height="100">
                         <Image x:Name="PreviewImage" Stretch="Uniform" Margin="4"/>
                     </Border>
                     <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">

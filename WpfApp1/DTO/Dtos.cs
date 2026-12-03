@@ -133,7 +133,7 @@ namespace WpfApp1.Dto
         public string Title => $"Заказ №{Id}";
         public string DateText => Format.Date(DateOrder);
         public string TotalText => Format.Money(TotalPrice);
-        public string DeliveryText => AddressPvzId.HasValue ? "Самовывоз из ПВЗ" : AddressId.HasValue ? "Доставка по адресу" : "—";
+        public string DeliveryText => AddressPvzId.HasValue ? "Самовывоз из ПВЗ" : AddressId.HasValue ? "Доставка по адресу" : "-";
     }
 
     public class OrderProductDto
@@ -146,7 +146,7 @@ namespace WpfApp1.Dto
 
         public string UnitPriceText => Format.Money(UnitPrice);
         public string SumText => Format.Money(Sum);
-        public string LineText => $"{Name} — {Count} × {Format.Money(UnitPrice)} = {Format.Money(Sum)}";
+        public string LineText => $"{Name} - {Count} × {Format.Money(UnitPrice)} = {Format.Money(Sum)}";
     }
 
     public class OrderDetailsDto

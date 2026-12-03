@@ -1,5 +1,4 @@
-﻿using System.Windows;
-using System.Windows.Xps;
+using System.Windows;
 using WpfApp1.Pages;
 using WpfApp1.Services;
 

@@ -1,4 +1,4 @@
-﻿using System.Globalization;
+using System.Globalization;
 
 namespace WpfApp1.Helpers
 {
@@ -11,7 +11,7 @@ namespace WpfApp1.Helpers
 
         public static string Date(DateTime value) => value.ToString("dd.MM.yyyy HH:mm", Ru);
 
-        /// <summary>Рейтинг 0..5 в виде звезд (округляется до целого).</summary>
+        /// <summary>Рейтинг 0..5 в виде ★★★★☆ (округляется до целого).</summary>
         public static string Stars(double rating)
         {
             int n = (int)Math.Round(Math.Clamp(rating, 0, 5));

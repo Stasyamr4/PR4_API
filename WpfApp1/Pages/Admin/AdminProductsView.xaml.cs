@@ -5,7 +5,7 @@ using WpfApp1.Helpers;
 using WpfApp1.Services;
 using WpfApp1.Windows;
 
-namespace WpfApp1.Pages
+namespace WpfApp1.Pages.Admin
 {
     /// <summary>Управление товарами: список, добавление, редактирование, удаление.</summary>
     public partial class AdminProductsView : UserControl

@@ -28,7 +28,7 @@ namespace WpfApp1.Helpers
         public static void Back()
         {
             if (History.Count > 0) Go(History.Pop());
-            //else Reset(new CatalogPage());
+            else Reset(new CatalogPage());
         }
 
         private static void Go(Page page)

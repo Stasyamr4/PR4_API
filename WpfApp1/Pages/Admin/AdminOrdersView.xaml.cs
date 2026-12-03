@@ -4,7 +4,7 @@ using WpfApp1.Dto;
 using WpfApp1.Helpers;
 using WpfApp1.Services;
 
-namespace WpfApp1.Pages
+namespace WpfApp1.Pages.Admin
 {
     /// <summary>Просмотр всех заказов и смена статуса.</summary>
     public partial class AdminOrdersView : UserControl
